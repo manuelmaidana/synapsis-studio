@@ -1,0 +1,250 @@
+/* ============================================================
+   SYNAPSIS STUDIO — Design System Foundation
+   Warm Minimalism / Bio-Integral Design
+   taste-skill: DESIGN_VARIANCE=6 | MOTION_INTENSITY=8 | VISUAL_DENSITY=3
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   COLOR SYSTEM
+   All values converted to HSL so Tailwind opacity modifiers
+   (e.g. bg-primary/20) work natively.
+
+   Palette rationale — CLAUDE.md "Warm Minimalism":
+     Background  : #F9F8F6  → warm off-white, NOT pure #FFFFFF
+     Foreground  : #2C2420  → deep warm charcoal, NOT pure #000000
+     Primary     : #8B7355  → warm wood/tan — the brand anchor
+     Secondary   : #E8E2D9  → soft stone surface
+     Accent      : #C4956A  → terracotta highlight
+     Sage        : #7A8C74  → muted sage green
+     Muted       : #B8AFA3  → warm greige — supporting text
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* ── Core Backgrounds & Surfaces ── */
+    --background:          36 20% 97%;   /* #F9F8F6 — warm off-white */
+    --foreground:          16 14% 15%;   /* #2C2420 — warm charcoal */
+
+    --card:                36 18% 95%;   /* #F5F3F0 — slightly elevated surface */
+    --card-foreground:     16 14% 15%;
+
+    --popover:             36 18% 95%;
+    --popover-foreground:  16 14% 15%;
+
+    /* ── Primary: Warm Wood Tan ── */
+    --primary:             32 22% 44%;   /* #8B7355 — anchors CTAs & headings */
+    --primary-foreground:  36 20% 97%;   /* light on dark primary */
+
+    /* ── Secondary: Soft Stone ── */
+    --secondary:           36 18% 89%;   /* #E8E2D9 — background cards */
+    --secondary-foreground: 16 14% 25%;
+
+    /* ── Muted: Warm Greige ── */
+    --muted:               35 12% 85%;   /* #DDD8D2 */
+    --muted-foreground:    30 8%  52%;   /* #948B82 — supporting / captions */
+
+    /* ── Accent: Terracotta ── */
+    --accent:              28 45% 59%;   /* #C4956A — highlight, hover states */
+    --accent-foreground:   36 20% 97%;
+
+    /* ── Destructive ── */
+    --destructive:         0 72% 51%;
+    --destructive-foreground: 36 20% 97%;
+
+    /* ── Borders & Inputs ── */
+    --border:              35 14% 80%;   /* #D4CEC7 — ultra-soft, organic */
+    --input:               35 14% 80%;
+    --ring:                32 22% 44%;   /* matches primary for focus rings */
+
+    /* ── Radius — soft but not pill ── */
+    --radius: 0.5rem;
+
+    /* ── Synapsis Semantic Tokens ── */
+    --stone:               36 18% 89%;   /* #E8E2D9 */
+    --sage:                110 10% 51%;  /* #7A8C74 */
+    --terracotta:          28 45% 59%;   /* #C4956A */
+    --wood:                32 22% 44%;   /* #8B7355 */
+    --charcoal:            16 14% 15%;   /* #2C2420 */
+  }
+
+  /* Dark mode — inverted warm palette (future-ready, not forced) */
+  .dark {
+    --background:          16 14% 10%;   /* #1A1512 — deep warm near-black */
+    --foreground:          36 20% 93%;   /* #EDE9E3 — warm near-white */
+
+    --card:                16 12% 13%;
+    --card-foreground:     36 20% 93%;
+
+    --popover:             16 12% 13%;
+    --popover-foreground:  36 20% 93%;
+
+    --primary:             32 28% 58%;   /* lighter wood in dark context */
+    --primary-foreground:  16 14% 10%;
+
+    --secondary:           16 10% 20%;
+    --secondary-foreground: 36 20% 93%;
+
+    --muted:               16 8%  22%;
+    --muted-foreground:    35 10% 60%;
+
+    --accent:              28 40% 52%;
+    --accent-foreground:   36 20% 97%;
+
+    --destructive:         0 65% 45%;
+    --destructive-foreground: 36 20% 97%;
+
+    --border:              16 10% 22%;
+    --input:               16 10% 22%;
+    --ring:                32 28% 58%;
+
+    --stone:               16 10% 20%;
+    --sage:                110 8% 42%;
+    --terracotta:          28 40% 52%;
+    --wood:                32 28% 58%;
+    --charcoal:            36 20% 93%;
+  }
+}
+
+/* ============================================================
+   GLOBAL BASE STYLES
+   ============================================================ */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Semantic heading scale */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+    color: hsl(var(--foreground));
+  }
+
+  p {
+    @apply leading-relaxed;
+    color: hsl(var(--foreground));
+  }
+
+  /* Prevent layout shift on images — CLAUDE.md CLS requirement */
+  img {
+    @apply block max-w-full;
+  }
+
+  /* iOS input auto-zoom prevention — CLAUDE.md */
+  input, select, textarea {
+    font-size: 16px;
+  }
+}
+
+/* ============================================================
+   MOTION SYSTEM
+   MOTION_INTENSITY=8 — scroll-triggered, hardware-accelerated
+   Only animate transform + opacity (CLAUDE.md performance rule)
+   ============================================================ */
+
+@layer utilities {
+  .will-change-motion {
+    will-change: transform, opacity;
+  }
+
+  /* Sticky hover fix — CLAUDE.md mobile quirk */
+  @media (hover: hover) {
+    .hover-lift {
+      @apply transition-transform duration-300 ease-bio;
+    }
+    .hover-lift:hover {
+      @apply -translate-y-1;
+    }
+  }
+
+  /* Section breathing room — VISUAL_DENSITY=3 */
+  .section-padding {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+
+  /* Organic diffuse shadow — CLAUDE.md "no heavy drop shadows" */
+  .shadow-warm {
+    box-shadow:
+      0 2px 8px  hsl(var(--foreground) / 0.04),
+      0 8px 32px hsl(var(--foreground) / 0.06);
+  }
+
+  .shadow-warm-lg {
+    box-shadow:
+      0 4px 16px hsl(var(--foreground) / 0.05),
+      0 16px 48px hsl(var(--foreground) / 0.08);
+  }
+
+  /* Flat organic border — no glassmorphism */
+  .border-warm {
+    @apply border border-border/70;
+  }
+
+  /* iOS safe area — CLAUDE.md fixed element requirement */
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* Native scroll snap for mobile carousels — CLAUDE.md */
+  .snap-carousel {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+  }
+
+  .snap-item {
+    scroll-snap-align: start;
+  }
+}
+
+/* ============================================================
+   COMPONENT OVERRIDES
+   Strip harsh shadcn/ui defaults to match Warm Minimalism
+   ============================================================ */
+
+@layer components {
+  /* shadcn Button — warm, organic, never harsh */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground font-medium tracking-wide;
+    @apply px-8 py-3 min-h-[44px]; /* 44px touch target — CLAUDE.md */
+    @apply rounded-lg border-0;
+    @apply transition-all duration-300 ease-bio;
+    @apply will-change-motion;
+  }
+
+  @media (hover: hover) {
+    .btn-primary:hover {
+      background-color: hsl(var(--accent));
+      transform: translateY(-1px);
+    }
+  }
+
+  /* Organic card surface */
+  .card-warm {
+    @apply bg-card rounded-xl border-warm shadow-warm;
+    @apply p-6 md:p-8;
+  }
+
+  /* Section container — DESIGN_VARIANCE=6 uses max-w that allows asymmetry */
+  .container-section {
+    @apply container mx-auto px-6 md:px-10 lg:px-16;
+    max-width: 1320px;
+  }
+}
